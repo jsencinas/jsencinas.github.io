@@ -17,7 +17,7 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/geist-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261116b">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261128">
   <link rel="modulepreload" href="assets/js/sphere.js?v=20261115a">
   <link rel="modulepreload" href="assets/js/page.js?v=20261116b">
   <script type="module" src="assets/js/main.js?v=20261116b"></script>
@@ -91,16 +91,16 @@
             </div>
           </div>
 
-          <a class="latest" href="#synthia">
-            <span class="latest__label caption"><span class="latest__dot" aria-hidden="true"></span>Latest · Sep 2026</span>
-            <span class="latest__text">HackMTY 2026 finalist, 4th of 38 teams, with Synthia, a real-time AI voice detection pipeline.</span>
+          <a class="latest" href="#eiad-sentry">
+            <span class="latest__label caption"><span class="latest__dot" aria-hidden="true"></span>Latest · Nov 2026</span>
+            <span class="latest__text">EIAD Sentry: real-time lab safety equipment detection on a Raspberry Pi 5, at 18.8 fps with a Coral Edge TPU.</span>
             <span class="latest__arrow" aria-hidden="true">→</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ~/projects: terminal index, then the three project cards -->
+    <!-- ~/projects: terminal index, then the project cards -->
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <p class="path" data-reveal><span><span class="path__sym">~/</span>projects</span></p>
@@ -109,15 +109,52 @@
         <div class="term" data-term data-reveal>
           <p class="term__line" data-term-line><span class="term__prompt">jorge@gdl:~$</span> <span class="sr-only">ls projects/</span><span class="term__cmd" aria-hidden="true" data-term-cmd>ls projects/</span></p>
           <ol class="term__rows" aria-label="Project index">
-            <li><a class="term__row" href="#synthia"><span class="term__n">01</span><span class="term__name">Synthia:<span class="term__desc"> real-time AI voice detection</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
-            <li><a class="term__row" href="#autexa"><span class="term__n">02</span><span class="term__name">Autexa:<span class="term__desc"> customer follow-up CRM</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
-            <li><a class="term__row" href="#first-7102"><span class="term__n">03</span><span class="term__name">FIRST Robotics 7102:<span class="term__desc"> autonomous and teleop code</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
-            <li><a class="term__row" href="#arm"><span class="term__n">04</span><span class="term__name">6-DOF robotic arm:<span class="term__desc"> inverse kinematics</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
+            <li><a class="term__row" href="#eiad-sentry"><span class="term__n">01</span><span class="term__name">EIAD Sentry:<span class="term__desc"> real-time PPE detection</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
+            <li><a class="term__row" href="#synthia"><span class="term__n">02</span><span class="term__name">Synthia:<span class="term__desc"> real-time AI voice detection</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
+            <li><a class="term__row" href="#thermal"><span class="term__n">03</span><span class="term__name">Thermal ransomware detection:<span class="term__desc"> research, in progress</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
+            <li><a class="term__row" href="#autexa"><span class="term__n">04</span><span class="term__name">Autexa:<span class="term__desc"> customer follow-up CRM</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
+            <li><a class="term__row" href="#first-7102"><span class="term__n">05</span><span class="term__name">FIRST Robotics 7102:<span class="term__desc"> autonomous and teleop code</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
+            <li><a class="term__row" href="#arm"><span class="term__n">06</span><span class="term__name">6-DOF robotic arm:<span class="term__desc"> inverse kinematics</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
           </ol>
           <p class="term__line term__line--end" aria-hidden="true" data-term-end><span class="term__prompt">jorge@gdl:~$</span> <span class="term__cursor" data-term-cursor></span></p>
         </div>
 
         <div class="projects">
+          <article class="project has-marks project--wide project--flip" id="eiad-sentry" aria-labelledby="eiad-title" data-reveal>
+            <!-- No photo yet: the media slot shows the pipeline, taken from the repo README -->
+            <div class="project__media media media--flow" role="img" aria-label="Pipeline: an ESP32-CAM streams video over Wi-Fi to a Raspberry Pi 5, which runs YOLOv8 with tracking on a Coral Edge TPU and a majority vote, then logs to PostgreSQL and feeds a live web viewer">
+              <div class="flow" aria-hidden="true">
+                <div class="flow__node"><span class="flow__name">ESP32-CAM</span><span class="flow__sub">camera</span></div>
+                <div class="flow__link"><span class="flow__label">MJPEG · Wi-Fi</span></div>
+                <div class="flow__node flow__node--main"><span class="flow__name">Raspberry Pi 5</span><span class="flow__sub">YOLOv8 + tracking</span><span class="flow__sub">Coral Edge TPU</span><span class="flow__sub">majority vote</span></div>
+                <div class="flow__link"><span class="flow__label">alerts</span></div>
+                <div class="flow__outs">
+                  <div class="flow__node"><span class="flow__name">PostgreSQL</span><span class="flow__sub">alerts, lab state</span></div>
+                  <div class="flow__node"><span class="flow__name">Web viewer</span><span class="flow__sub">live video</span></div>
+                </div>
+              </div>
+            </div>
+            <!-- Draft from the repo README and Jorge's own description of his role, for his review -->
+            <div class="project__body">
+              <p class="project__meta caption">Team project · Nov 2026</p>
+              <h3 class="project__title" id="eiad-title">EIAD Sentry: real-time PPE detection</h3>
+              <p class="project__text">Real-time detection of lab safety equipment (PPE). An ESP32-CAM streams video over Wi-Fi to a Raspberry Pi 5, which runs YOLOv8 with person tracking and raises an alert when someone is missing their lab coat, safety boots or safety glasses.</p>
+              <p class="project__text">A majority vote over the last frames decides each person's verdict, so one bad frame does not raise an alert. Alerts and the live lab state are logged to PostgreSQL, and a live web viewer shows the video with its verdicts.</p>
+              <p class="project__text">There is no trained PPE model yet: the demo runs the whole pipeline with everyday objects standing in for the equipment. My part: I developed the detector, the Coral Edge TPU setup and the database logging.</p>
+              <div class="stats">
+                <p class="caption">Speed on the Raspberry Pi 5</p>
+                <dl class="stats__row">
+                  <div class="stats__item"><dt class="caption">Analysis rate, Coral</dt><dd>18.8 fps</dd></div>
+                  <div class="stats__item"><dt class="caption">Inference, Coral</dt><dd>53 ms</dd></div>
+                  <div class="stats__item"><dt class="caption">Analysis rate, CPU</dt><dd>~10 fps</dd></div>
+                </dl>
+                <p class="stats__note">Measured with the full pipeline (tracking, smoothing, database) and yolov8n at 320 px. These are speeds only: with no trained PPE model yet, there is no detection accuracy to report.</p>
+              </div>
+              <ul class="tech" aria-label="Tech used"><li>python</li><li>yolov8</li><li>raspberry pi 5</li><li>esp32-cam</li><li>postgresql</li></ul>
+              <p class="project__links"><a class="tlink" href="https://github.com/jsencinas/eiad-sentry" target="_blank" rel="noopener">Code on GitHub <span class="tlink__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+          </article>
+
           <article class="project has-marks project--wide" id="synthia" aria-labelledby="synthia-title" data-reveal>
             <div class="project__media media media--synthia">
               <img class="media__poster" src="assets/images/synthia-960.webp" srcset="assets/images/synthia-960.webp 960w, assets/images/synthia-1600.webp 1600w" sizes="(min-width: 1200px) 58vw, 100vw" width="960" height="540" alt="The Synthia team on stage at HackMTY 2026" loading="lazy" decoding="async">
@@ -130,7 +167,7 @@
               <!-- Draft from the repo README and Jorge's HackMTY post, for his review -->
               <p class="project__text">Built for HackMTY's Reto Altur, a real problem for banking contact centers: tell in real time whether a call comes from a person or an AI voice agent. It looks at how the conversation unfolds, how the voice behaves and how the audio arrives over the phone line.</p>
               <p class="project__text">A real-time detection pipeline with three layers: turn-taking dynamics (51 features), acoustic signal metrics (58 features) and an out-of-fold stacked ensemble of XGBoost and logistic regression.</p>
-              <p class="project__text">Served from a containerized FastAPI endpoint on a Linux server, exposed through Cloudflare Tunnels for continuous uptime and live evaluation. My part: I developed the cascade model and set up the Linux server and its security.</p>
+              <p class="project__text">Served from a FastAPI endpoint on a Linux server, exposed through Cloudflare Tunnels for continuous uptime and live evaluation. My part: I developed the cascade model and set up the Linux server and its security.</p>
               <div class="stats">
                 <p class="caption">Competition benchmarks</p>
                 <dl class="stats__row">
@@ -138,10 +175,19 @@
                   <div class="stats__item"><dt class="caption">Balanced accuracy</dt><dd>~98.8%</dd></div>
                   <div class="stats__item"><dt class="caption">Avg. response latency</dt><dd>1.15 s</dd></div>
                 </dl>
-                <p class="stats__note">Measured on the competition's live benchmark: 81 calls, all 81 answered correctly. A small sample, so these describe that benchmark, not every call.</p>
+                <p class="stats__note">Measured on the competition's live benchmark: 81 calls, all answered with no errors and 80 of 81 correct. A small sample, so these describe that benchmark, not every call.</p>
               </div>
-              <ul class="tech" aria-label="Tech used"><li>python</li><li>linux</li><li>cloudflare tunnels</li><li>xgboost</li><li>fastapi</li><li>containers</li></ul>
+              <ul class="tech" aria-label="Tech used"><li>python</li><li>linux</li><li>cloudflare tunnels</li><li>xgboost</li><li>fastapi</li></ul>
               <p class="project__links"><a class="tlink" href="https://github.com/jsencinas/Synthia_hackmty26" target="_blank" rel="noopener">Code on GitHub <span class="tlink__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+          </article>
+
+          <article class="project has-marks project--note" id="thermal" aria-labelledby="thermal-title" data-reveal>
+            <div class="project__body">
+              <p class="project__meta caption"><span class="status"><span class="status__dot" aria-hidden="true"></span>In progress</span> · Research project · Since Oct 2026</p>
+              <h3 class="project__title" id="thermal-title">Thermal-based ransomware detection</h3>
+              <p class="project__text">Can an external thermal camera, watching the temperature of a Raspberry Pi 4 board, tell when ransomware is running on it? A research project in early development, with no results yet.</p>
+              <ul class="tech" aria-label="Tech used"><li>raspberry pi 4</li><li>thermal camera</li></ul>
             </div>
           </article>
 

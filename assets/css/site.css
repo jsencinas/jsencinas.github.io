@@ -714,6 +714,71 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
   text-align: center;
 }
 
+/* a slot with no photo yet that shows the project's pipeline instead (EIAD Sentry):
+   hairline boxes on a faint dot grid, left to right; stacked on phones */
+.media--flow {
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(circle, rgb(243 241 236 / .07) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    var(--surface-2);
+}
+.flow {
+  display: grid;
+  grid-template-columns: auto minmax(40px, 1fr) auto minmax(40px, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  font: 400 var(--fs-caption) / 1.5 var(--font-mono);
+}
+.flow__node {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+}
+.flow__node--main { border-color: var(--accent); }
+.flow__name { color: var(--text); white-space: nowrap; }
+.flow__node--main .flow__name { color: var(--accent); }
+.flow__sub { color: var(--muted); white-space: nowrap; }
+.flow__outs { display: grid; gap: 12px; }
+/* a hairline with an arrowhead, its label above it */
+.flow__link {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-bottom: 10px;
+  color: var(--muted);
+}
+.flow__link::before {
+  content: "";
+  position: absolute;
+  left: 4px; right: 6px; bottom: 4px;
+  border-top: 1px solid var(--line-strong);
+}
+.flow__link::after {
+  content: "";
+  position: absolute;
+  right: 2px; bottom: 1px;
+  border: 3.5px solid transparent;
+  border-left: 5px solid var(--accent);
+  border-right: 0;
+}
+.flow__label { padding-inline: 4px; white-space: nowrap; }
+@media (max-width: 599px) {
+  .media--flow { aspect-ratio: auto; }
+  .flow { grid-template-columns: auto; justify-content: center; justify-items: center; gap: 0; }
+  .flow__node { justify-items: center; text-align: center; }
+  .flow__outs { grid-template-columns: auto auto; }
+  /* the line runs down the middle, its label to the right of it */
+  .flow__link { justify-self: stretch; justify-items: start; min-height: 40px; padding: 0 0 0 calc(50% + 10px); align-content: center; }
+  .flow__link::before { left: 50%; right: auto; top: 4px; bottom: 6px; border-top: 0; border-left: 1px solid var(--line-strong); }
+  .flow__link::after { left: calc(50% - 3px); right: auto; bottom: 1px; border: 3.5px solid transparent; border-top: 5px solid var(--accent); border-bottom: 0; }
+}
+
 /* --- Terminal index --- */
 .term {
   margin-top: 48px;
@@ -818,6 +883,10 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
 }
 .project__text .placeholder { margin-top: 6px; vertical-align: 1px; }
 
+/* a short card with no media yet (the thermal research project) */
+.status { color: var(--accent); }
+.status__dot { display: inline-block; width: 6px; height: 6px; margin-right: 8px; background: var(--accent); vertical-align: 1px; }
+
 .stats {
   display: grid;
   gap: 12px;
@@ -863,6 +932,17 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
   .project--wide { grid-column: 1 / -1; }
   /* equal halves: both videos get the same height, so the two titles start on one line */
   .project--main, .project--side { grid-column: span 6; }
+  /* the short card: title on the left, the write-up on the right, on the 12 columns */
+  .project--note { grid-column: 1 / -1; }
+  .project--note .project__body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px var(--grid-gap);
+    padding: 24px 16px;
+  }
+  .project--note .project__body > * { grid-column: 1 / span 5; }
+  .project--note .project__text { grid-column: 6 / -1; grid-row: 1 / span 3; }
+  .project--note .tech { grid-row: 3; margin-top: 0; align-self: end; }
   .project__body { padding: 24px 16px 16px; }
   /* shared marks: the junction between the two cards belongs to the left one */
   .project--main { --c-tr: var(--c); }
@@ -901,6 +981,9 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
   .project--flip .project__links { margin-bottom: 16px; }
   .project--flip .tech { margin-top: 6px; }
   .project--flip .project__media { grid-column: 6 / -1; }
+  /* EIAD Sentry: a flipped card with benchmarks, which sit under the media on the right */
+  .project--flip .stats { grid-column: 6 / -1; margin: 0; }
+  .project--wide .media--flow::before { content: none; }   /* the slot stretches to the write-up's height instead */
 }
 
 /* --- Statement: words go from dim to bright while scrolling --- */
