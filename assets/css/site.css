@@ -649,16 +649,16 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
 /* Wide screens: the section title sits on the left and its content starts at column 6,
    the same line the about text and the leadership rows use */
 @media (min-width: 1200px) {
-  :is(#projects, #skills, #contact) > .container {
+  :is(#projects, #about, #skills, #contact) > .container {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--grid-gap);
     align-items: start;
   }
-  :is(#projects, #skills, #contact) > .container > * { grid-column: 1 / -1; }
-  :is(#projects, #skills, #contact) > .container > .section__title { grid-column: 1 / span 5; }
-  :is(#projects, #skills, #contact) > .container > :is(.term, .ls, .edu, .contact) { grid-column: 6 / -1; }
-  :is(#projects, #skills, #contact) > .container > :is(.term, .ls, .contact) { margin-top: var(--split-top); }
+  :is(#projects, #about, #skills, #contact) > .container > * { grid-column: 1 / -1; }
+  :is(#projects, #about, #skills, #contact) > .container > .section__title { grid-column: 1 / span 5; }
+  :is(#projects, #about, #skills, #contact) > .container > :is(.term, .about, .ls, .edu, .contact) { grid-column: 6 / -1; }
+  :is(#projects, #about, #skills, #contact) > .container > :is(.term, .about, .ls, .contact) { margin-top: var(--split-top); }
 }
 
 /* Registration crosshairs around a card: one pseudo-element, eight 1px gradients,
@@ -1072,31 +1072,9 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
 .more__row:hover .more__name { color: var(--accent); }
 
 /* --- About and leadership --- */
-.about {
-  display: grid;
-  gap: 32px;
-  margin-top: 48px;
-}
-.about__photo {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  max-width: 320px;
-  aspect-ratio: 4 / 5;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-}
-@media (max-width: 599px) {
-  .about__photo { max-width: none; aspect-ratio: 1 / 1; }   /* gutter to gutter on phones, square */
-}
+.about { margin-top: 48px; }
 .about__text { display: grid; gap: 20px; max-width: 62ch; font-size: var(--fs-about); color: var(--text-2); }
 .about__text p:first-child { color: var(--text); font-size: var(--fs-about-lead); line-height: 1.45; }
-@media (min-width: 900px) {
-  .about { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); }
-  .about__photo { grid-column: 1 / span 4; max-width: none; }
-  .about__text { grid-column: 6 / span 7; align-content: start; }
-}
 
 .roles { margin-top: 48px; border-top: 1px solid var(--line); }
 .role {
