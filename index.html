@@ -110,8 +110,8 @@
           <p class="term__line" data-term-line><span class="term__prompt">jorge@gdl:~$</span> <span class="sr-only">ls projects/</span><span class="term__cmd" aria-hidden="true" data-term-cmd>ls projects/</span></p>
           <ol class="term__rows" aria-label="Project index">
             <li><a class="term__row" href="#ai-breach-detector"><span class="term__n">01</span><span class="term__name">AI Breach Detector:<span class="term__desc"> data leak prevention</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
-            <li><a class="term__row" href="#eiad-sentry"><span class="term__n">02</span><span class="term__name">EIAD Sentry:<span class="term__desc"> real-time PPE detection</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
-            <li><a class="term__row" href="#synthia"><span class="term__n">03</span><span class="term__name">Synthia:<span class="term__desc"> real-time AI voice detection</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
+            <li><a class="term__row" href="#synthia"><span class="term__n">02</span><span class="term__name">Synthia:<span class="term__desc"> real-time AI voice detection</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
+            <li><a class="term__row" href="#eiad-sentry"><span class="term__n">03</span><span class="term__name">EIAD Sentry:<span class="term__desc"> real-time PPE detection</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
             <li><a class="term__row" href="#thermal"><span class="term__n">04</span><span class="term__name">Thermal ransomware detection:<span class="term__desc"> research, in progress</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
             <li><a class="term__row" href="#autexa"><span class="term__n">05</span><span class="term__name">Autexa:<span class="term__desc"> customer follow-up CRM</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
             <li><a class="term__row" href="#first-7102"><span class="term__n">06</span><span class="term__name">FIRST Robotics 7102:<span class="term__desc"> autonomous and teleop code</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
@@ -145,7 +145,33 @@
             </div>
           </article>
 
-          <article class="project has-marks project--wide project--flip" id="eiad-sentry" aria-labelledby="eiad-title" data-reveal>
+          <article class="project has-marks project--wide project--flip" id="synthia" aria-labelledby="synthia-title" data-reveal>
+            <div class="project__media media media--synthia">
+              <img class="media__poster" src="assets/images/synthia-960.webp" srcset="assets/images/synthia-960.webp 960w, assets/images/synthia-1600.webp 1600w" sizes="(min-width: 1200px) 58vw, 100vw" width="960" height="540" alt="The Synthia team on stage at HackMTY 2026" loading="lazy" decoding="async">
+            </div>
+            <!-- From 1200 px the children below are placed on the card grid (site.css, "Synthia"):
+                 keep at most 5 items before .stats. For a longer write-up, wrap them in one element. -->
+            <div class="project__body">
+              <p class="project__meta caption">HackMTY 2026 · Finalist, 4th of 38 teams · Sep 2026</p>
+              <h3 class="project__title" id="synthia-title">Synthia: real-time AI voice detection</h3>
+              <!-- Draft from the repo README and Jorge's HackMTY post, for his review -->
+              <p class="project__text">Tells in real time whether a call to a banking contact center comes from a person or an AI voice agent, from its turn-taking, its acoustic signal and a stacked ensemble of XGBoost and logistic regression.</p>
+              <p class="project__text">My part: the cascade model, and the Linux server and its security.</p>
+              <div class="stats">
+                <p class="caption">Competition benchmarks</p>
+                <dl class="stats__row">
+                  <div class="stats__item"><dt class="caption">ROC-AUC</dt><dd>1.000</dd></div>
+                  <div class="stats__item"><dt class="caption">Balanced accuracy</dt><dd>~98.8%</dd></div>
+                  <div class="stats__item"><dt class="caption">Avg. response latency</dt><dd>1.15 s</dd></div>
+                </dl>
+                <p class="stats__note">On the competition's live benchmark: 80 of 81 calls correct. A small sample.</p>
+              </div>
+              <ul class="tech" aria-label="Tech used"><li>python</li><li>linux</li><li>cloudflare tunnels</li><li>xgboost</li><li>fastapi</li></ul>
+              <p class="project__links"><a class="tlink" href="https://github.com/jsencinas/Synthia_hackmty26" target="_blank" rel="noopener">Code on GitHub <span class="tlink__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+          </article>
+
+          <article class="project has-marks project--wide" id="eiad-sentry" aria-labelledby="eiad-title" data-reveal>
             <!-- No photo yet: the media slot shows the pipeline, taken from the repo README -->
             <div class="project__media media media--flow" role="img" aria-label="Pipeline: an ESP32-CAM streams video over Wi-Fi to a Raspberry Pi 5, which runs YOLOv8 with tracking on a Coral Edge TPU and a majority vote, then logs to PostgreSQL and feeds a live web viewer">
               <div class="flow" aria-hidden="true">
@@ -176,32 +202,6 @@
               </div>
               <ul class="tech" aria-label="Tech used"><li>python</li><li>yolov8</li><li>raspberry pi 5</li><li>esp32-cam</li><li>postgresql</li></ul>
               <p class="project__links"><a class="tlink" href="https://github.com/jsencinas/eiad-sentry" target="_blank" rel="noopener">Code on GitHub <span class="tlink__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
-            </div>
-          </article>
-
-          <article class="project has-marks project--wide" id="synthia" aria-labelledby="synthia-title" data-reveal>
-            <div class="project__media media media--synthia">
-              <img class="media__poster" src="assets/images/synthia-960.webp" srcset="assets/images/synthia-960.webp 960w, assets/images/synthia-1600.webp 1600w" sizes="(min-width: 1200px) 58vw, 100vw" width="960" height="540" alt="The Synthia team on stage at HackMTY 2026" loading="lazy" decoding="async">
-            </div>
-            <!-- From 1200 px the children below are placed on the card grid (site.css, "Synthia"):
-                 keep at most 5 items before .stats. For a longer write-up, wrap them in one element. -->
-            <div class="project__body">
-              <p class="project__meta caption">HackMTY 2026 · Finalist, 4th of 38 teams · Sep 2026</p>
-              <h3 class="project__title" id="synthia-title">Synthia: real-time AI voice detection</h3>
-              <!-- Draft from the repo README and Jorge's HackMTY post, for his review -->
-              <p class="project__text">Tells in real time whether a call to a banking contact center comes from a person or an AI voice agent, from its turn-taking, its acoustic signal and a stacked ensemble of XGBoost and logistic regression.</p>
-              <p class="project__text">My part: the cascade model, and the Linux server and its security.</p>
-              <div class="stats">
-                <p class="caption">Competition benchmarks</p>
-                <dl class="stats__row">
-                  <div class="stats__item"><dt class="caption">ROC-AUC</dt><dd>1.000</dd></div>
-                  <div class="stats__item"><dt class="caption">Balanced accuracy</dt><dd>~98.8%</dd></div>
-                  <div class="stats__item"><dt class="caption">Avg. response latency</dt><dd>1.15 s</dd></div>
-                </dl>
-                <p class="stats__note">On the competition's live benchmark: 80 of 81 calls correct. A small sample.</p>
-              </div>
-              <ul class="tech" aria-label="Tech used"><li>python</li><li>linux</li><li>cloudflare tunnels</li><li>xgboost</li><li>fastapi</li></ul>
-              <p class="project__links"><a class="tlink" href="https://github.com/jsencinas/Synthia_hackmty26" target="_blank" rel="noopener">Code on GitHub <span class="tlink__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </article>
 
