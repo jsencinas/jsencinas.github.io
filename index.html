@@ -91,9 +91,9 @@
             </div>
           </div>
 
-          <a class="latest" href="#eiad-sentry">
-            <span class="latest__label caption"><span class="latest__dot" aria-hidden="true"></span>Latest · Nov 2026</span>
-            <span class="latest__text">EIAD Sentry: real-time lab safety equipment detection on a Raspberry Pi 5, at 18.8 fps with a Coral Edge TPU.</span>
+          <a class="latest" href="#ai-breach-detector">
+            <span class="latest__label caption"><span class="latest__dot" aria-hidden="true"></span>Latest · Dec 2026</span>
+            <span class="latest__text">AI Breach Detector: a browser extension that keeps personal data out of AI chatbots.</span>
             <span class="latest__arrow" aria-hidden="true">→</span>
           </a>
         </div>
@@ -109,17 +109,42 @@
         <div class="term" data-term data-reveal>
           <p class="term__line" data-term-line><span class="term__prompt">jorge@gdl:~$</span> <span class="sr-only">ls projects/</span><span class="term__cmd" aria-hidden="true" data-term-cmd>ls projects/</span></p>
           <ol class="term__rows" aria-label="Project index">
-            <li><a class="term__row" href="#eiad-sentry"><span class="term__n">01</span><span class="term__name">EIAD Sentry:<span class="term__desc"> real-time PPE detection</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
-            <li><a class="term__row" href="#synthia"><span class="term__n">02</span><span class="term__name">Synthia:<span class="term__desc"> real-time AI voice detection</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
-            <li><a class="term__row" href="#thermal"><span class="term__n">03</span><span class="term__name">Thermal ransomware detection:<span class="term__desc"> research, in progress</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
-            <li><a class="term__row" href="#autexa"><span class="term__n">04</span><span class="term__name">Autexa:<span class="term__desc"> customer follow-up CRM</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
-            <li><a class="term__row" href="#first-7102"><span class="term__n">05</span><span class="term__name">FIRST Robotics 7102:<span class="term__desc"> autonomous and teleop code</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
-            <li><a class="term__row" href="#arm"><span class="term__n">06</span><span class="term__name">6-DOF robotic arm:<span class="term__desc"> inverse kinematics</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
+            <li><a class="term__row" href="#ai-breach-detector"><span class="term__n">01</span><span class="term__name">AI Breach Detector:<span class="term__desc"> data leak prevention</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
+            <li><a class="term__row" href="#eiad-sentry"><span class="term__n">02</span><span class="term__name">EIAD Sentry:<span class="term__desc"> real-time PPE detection</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
+            <li><a class="term__row" href="#synthia"><span class="term__n">03</span><span class="term__name">Synthia:<span class="term__desc"> real-time AI voice detection</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
+            <li><a class="term__row" href="#thermal"><span class="term__n">04</span><span class="term__name">Thermal ransomware detection:<span class="term__desc"> research, in progress</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
+            <li><a class="term__row" href="#autexa"><span class="term__n">05</span><span class="term__name">Autexa:<span class="term__desc"> customer follow-up CRM</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
+            <li><a class="term__row" href="#first-7102"><span class="term__n">06</span><span class="term__name">FIRST Robotics 7102:<span class="term__desc"> autonomous and teleop code</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
+            <li><a class="term__row" href="#arm"><span class="term__n">07</span><span class="term__name">6-DOF robotic arm:<span class="term__desc"> inverse kinematics</span></span><span class="term__go" aria-hidden="true">→</span></a></li>
           </ol>
           <p class="term__line term__line--end" aria-hidden="true" data-term-end><span class="term__prompt">jorge@gdl:~$</span> <span class="term__cursor" data-term-cursor></span></p>
         </div>
 
         <div class="projects">
+          <article class="project has-marks project--wide" id="ai-breach-detector" aria-labelledby="abd-title" data-reveal>
+            <div class="project__media media">
+              <img class="media__poster" src="assets/images/ai-breach-detector-960.webp" srcset="assets/images/ai-breach-detector-960.webp 960w, assets/images/ai-breach-detector-1600.webp 1600w" sizes="(min-width: 1200px) 58vw, 100vw" width="960" height="540" alt="The extension's warning, in Spanish: the attached payroll file contains 5 RFC, 5 CURP and 5 CLABE, with a masked preview and a button to mask and attach" loading="lazy" decoding="async">
+            </div>
+            <!-- Draft from the repo README, for Jorge's review. The data in the screenshot is fictitious. -->
+            <div class="project__body">
+              <p class="project__meta caption">Browser extension · Dec 2026</p>
+              <h3 class="project__title" id="abd-title">AI Breach Detector: data leak prevention</h3>
+              <p class="project__text">Catches Mexican personal data (RFC, CURP, CLABE) and card numbers before they reach ChatGPT, Claude or Gemini. It checks what you paste, type, send or attach, and offers to replace each ID with a label.</p>
+              <p class="project__text">Detection is rules and check digits, not AI, and everything runs in the browser.</p>
+              <div class="stats">
+                <p class="caption">Detection rules</p>
+                <dl class="stats__row">
+                  <div class="stats__item"><dt class="caption">Recall, valid IDs</dt><dd>100%</dd></div>
+                  <div class="stats__item"><dt class="caption">Precision</dt><dd>≥99.5%</dd></div>
+                  <div class="stats__item"><dt class="caption">Test documents</dt><dd>1,050</dd></div>
+                </dl>
+                <p class="stats__note">Measured at the warning threshold on synthetic documents. Real ones will be harder.</p>
+              </div>
+              <ul class="tech" aria-label="Tech used"><li>typescript</li><li>webextensions</li><li>pdf.js</li><li>mupdf</li></ul>
+              <p class="project__links"><a class="tlink" href="https://github.com/jsencinas/ai_breach_detector" target="_blank" rel="noopener">Code on GitHub <span class="tlink__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+          </article>
+
           <article class="project has-marks project--wide project--flip" id="eiad-sentry" aria-labelledby="eiad-title" data-reveal>
             <!-- No photo yet: the media slot shows the pipeline, taken from the repo README -->
             <div class="project__media media media--flow" role="img" aria-label="Pipeline: an ESP32-CAM streams video over Wi-Fi to a Raspberry Pi 5, which runs YOLOv8 with tracking on a Coral Edge TPU and a majority vote, then logs to PostgreSQL and feeds a live web viewer">
@@ -138,9 +163,8 @@
             <div class="project__body">
               <p class="project__meta caption">Team project · Nov 2026</p>
               <h3 class="project__title" id="eiad-title">EIAD Sentry: real-time PPE detection</h3>
-              <p class="project__text">Real-time detection of lab safety equipment (PPE). An ESP32-CAM streams video over Wi-Fi to a Raspberry Pi 5, which runs YOLOv8 with person tracking and raises an alert when someone is missing their lab coat, safety boots or safety glasses.</p>
-              <p class="project__text">A majority vote over the last frames decides each person's verdict, so one bad frame does not raise an alert. Alerts and the live lab state are logged to PostgreSQL, and a live web viewer shows the video with its verdicts.</p>
-              <p class="project__text">There is no trained PPE model yet: the demo runs the whole pipeline with everyday objects standing in for the equipment. My part: I developed the detector, the Coral Edge TPU setup and the database logging.</p>
+              <p class="project__text">An ESP32-CAM streams video to a Raspberry Pi 5, which runs YOLOv8 with person tracking and raises an alert when someone in the lab is not wearing a lab coat. A majority vote across frames filters out false alerts.</p>
+              <p class="project__text">My part: the detector, the Coral Edge TPU setup and the database logging.</p>
               <div class="stats">
                 <p class="caption">Speed on the Raspberry Pi 5</p>
                 <dl class="stats__row">
@@ -148,7 +172,7 @@
                   <div class="stats__item"><dt class="caption">Inference, Coral</dt><dd>53 ms</dd></div>
                   <div class="stats__item"><dt class="caption">Analysis rate, CPU</dt><dd>~10 fps</dd></div>
                 </dl>
-                <p class="stats__note">Measured with the full pipeline (tracking, smoothing, database) and yolov8n at 320 px. These are speeds only: with no trained PPE model yet, there is no detection accuracy to report.</p>
+                <p class="stats__note">Speed of the full pipeline with yolov8n at 320 px, not detection accuracy.</p>
               </div>
               <ul class="tech" aria-label="Tech used"><li>python</li><li>yolov8</li><li>raspberry pi 5</li><li>esp32-cam</li><li>postgresql</li></ul>
               <p class="project__links"><a class="tlink" href="https://github.com/jsencinas/eiad-sentry" target="_blank" rel="noopener">Code on GitHub <span class="tlink__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
@@ -165,9 +189,8 @@
               <p class="project__meta caption">HackMTY 2026 · Finalist, 4th of 38 teams · Sep 2026</p>
               <h3 class="project__title" id="synthia-title">Synthia: real-time AI voice detection</h3>
               <!-- Draft from the repo README and Jorge's HackMTY post, for his review -->
-              <p class="project__text">Built for HackMTY's Reto Altur, a real problem for banking contact centers: tell in real time whether a call comes from a person or an AI voice agent. It looks at how the conversation unfolds, how the voice behaves and how the audio arrives over the phone line.</p>
-              <p class="project__text">A real-time detection pipeline with three layers: turn-taking dynamics (51 features), acoustic signal metrics (58 features) and an out-of-fold stacked ensemble of XGBoost and logistic regression.</p>
-              <p class="project__text">Served from a FastAPI endpoint on a Linux server, exposed through Cloudflare Tunnels for continuous uptime and live evaluation. My part: I developed the cascade model and set up the Linux server and its security.</p>
+              <p class="project__text">Tells in real time whether a call to a banking contact center comes from a person or an AI voice agent, from its turn-taking, its acoustic signal and a stacked ensemble of XGBoost and logistic regression.</p>
+              <p class="project__text">My part: the cascade model, and the Linux server and its security.</p>
               <div class="stats">
                 <p class="caption">Competition benchmarks</p>
                 <dl class="stats__row">
@@ -175,7 +198,7 @@
                   <div class="stats__item"><dt class="caption">Balanced accuracy</dt><dd>~98.8%</dd></div>
                   <div class="stats__item"><dt class="caption">Avg. response latency</dt><dd>1.15 s</dd></div>
                 </dl>
-                <p class="stats__note">Measured on the competition's live benchmark: 81 calls, all answered with no errors and 80 of 81 correct. A small sample, so these describe that benchmark, not every call.</p>
+                <p class="stats__note">On the competition's live benchmark: 80 of 81 calls correct. A small sample.</p>
               </div>
               <ul class="tech" aria-label="Tech used"><li>python</li><li>linux</li><li>cloudflare tunnels</li><li>xgboost</li><li>fastapi</li></ul>
               <p class="project__links"><a class="tlink" href="https://github.com/jsencinas/Synthia_hackmty26" target="_blank" rel="noopener">Code on GitHub <span class="tlink__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
@@ -186,7 +209,7 @@
             <div class="project__body">
               <p class="project__meta caption"><span class="status"><span class="status__dot" aria-hidden="true"></span>In progress</span> · Research project · Since Oct 2026</p>
               <h3 class="project__title" id="thermal-title">Thermal-based ransomware detection</h3>
-              <p class="project__text">Can an external thermal camera, watching the temperature of a Raspberry Pi 4 board, tell when ransomware is running on it? A research project in early development, with no results yet.</p>
+              <p class="project__text">Can an external thermal camera tell when ransomware is running on a Raspberry Pi 4, just from the temperature of its board? Early development, no results yet.</p>
               <ul class="tech" aria-label="Tech used"><li>raspberry pi 4</li><li>thermal camera</li></ul>
             </div>
           </article>
@@ -199,13 +222,8 @@
             <div class="project__body">
               <p class="project__meta caption">Client project · Autexa · Oct – Dec 2026</p>
               <h3 class="project__title" id="autexa-title">Autexa: customer follow-up CRM</h3>
-              <p class="project__text">I developed and deployed the whole system for a client. After each service, it sends the customer a short WhatsApp satisfaction survey from the company's own number and shows the results to the business.</p>
-              <p class="project__text">An employee photographs the printed inspection form and a local vision model reads it; they check the data and confirm. Replies are read by simple rules first and by a local LLM for the rest. Unsure ratings go to a review queue, and opt-outs are honored in any wording.</p>
-              <ul class="project__notes">
-                <li>The company number stays a human channel: the bot only sends surveys and steps back as soon as an employee joins the chat.</li>
-                <li>An admin section with live charts, the review queue, the opt-out list and settings, plus a monthly email report.</li>
-                <li>Every webhook call is checked against Meta's signature; unsigned or wrongly signed requests are rejected.</li>
-              </ul>
+              <p class="project__text">After each service, it sends the customer a short WhatsApp survey from the company's own number and shows the results to the business. A local vision model reads the printed inspection forms, and a local LLM helps read the replies.</p>
+              <p class="project__text">I developed and deployed the whole system for the client.</p>
               <ul class="tech" aria-label="Tech used"><li>python</li><li>fastapi</li><li>sqlalchemy</li><li>ollama</li><li>whatsapp cloud api</li></ul>
               <p class="project__links"><a class="tlink" href="https://github.com/jsencinas/autexa-customer-follow-up" target="_blank" rel="noopener">Code on GitHub <span class="tlink__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
@@ -222,10 +240,10 @@
             <div class="project__body">
               <p class="project__meta caption">Team Daedalus 7102 · Apr 2023 – Jun 2025</p>
               <h3 class="project__title" id="first-title">FIRST Robotics 7102</h3>
-              <p class="project__text">Lead programmer and primary driver. I wrote the robot's code for both the autonomous and the teleoperated periods, led software integration for the competition hardware, and drove the robot in live matches.</p>
+              <p class="project__text">Lead programmer and primary driver: I wrote the robot's autonomous and teleoperated code and drove it in live matches.</p>
               <ul class="project__notes">
-                <li>Represented the team at the 2024 FIRST World Championship in Houston.</li>
-                <li>Key contributor to the Autonomous Award (2024) and the Innovation in Control Award (2025).</li>
+                <li>2024 FIRST World Championship, Houston.</li>
+                <li>Autonomous Award (2024) and Innovation in Control Award (2025).</li>
               </ul>
               <ul class="tech" aria-label="Tech used"><li>java</li><li>wpilib</li><li>git</li><li>github</li></ul>
               <p class="project__links"><a class="tlink" href="https://github.com/Daedalus7102" target="_blank" rel="noopener">Team on GitHub <span class="tlink__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
@@ -243,7 +261,7 @@
             <div class="project__body">
               <p class="project__meta caption">May – Aug 2024</p>
               <h3 class="project__title" id="arm-title">6-DOF robotic arm: inverse kinematics</h3>
-              <p class="project__text">Maps a target (x, y, z) coordinate to joint motor angles, on top of modular object-oriented C++ libraries for joint interpolation and hardware abstraction. A solo project: I developed all of the software.</p>
+              <p class="project__text">Turns a target (x, y, z) coordinate into joint motor angles, on top of my own C++ libraries. A solo project: I developed all of the software.</p>
               <ul class="tech" aria-label="Tech used"><li>c++</li><li>arduino</li><li>python</li></ul>
               <p class="project__links"><a class="tlink" href="https://github.com/jsencinas/Robotic_arm-Coordinates_based" target="_blank" rel="noopener">Code on GitHub <span class="tlink__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
